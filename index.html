@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Link Bypass Tool - Thanh VH</title>
+<style>
+  /* ========== NỀN GRADIENT CHUYỂN ĐỘNG ========== */
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #fff;
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    padding: 16px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ========== THẺ KÍNH MỜ (GLASS) ========== */
+  .card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card:active { transform: scale(0.995); }
+
+  /* ========== TIÊU ĐỀ ========== */
+  h2 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #e0e0ff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255,255,255,0.2);
+  }
+
+  /* ========== INPUT & SELECT ========== */
+  input, select {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+  input:focus, select:focus {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  }
+  input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+  /* ========== NÚT BẤM ========== */
+  button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transition: all 0.25s ease;
+  }
+  button:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(102, 126, 234, 0.6); }
+  button.ghost {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  button.ghost:active { background: rgba(255, 255, 255, 0.15); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ========== LAYOUT ========== */
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+
+  /* ========== THÔNG BÁO ========== */
+  .msg {
+    font-size: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 10px;
+    display: none;
+    backdrop-filter: blur(5px);
+  }
+  .msg.ok { background: rgba(110, 231, 135, 0.15); color: #6ee787; border: 1px solid rgba(110, 231, 135, 0.3); display: block; }
+  .msg.err { background: rgba(255, 123, 123, 0.15); color: #ff7b7b; border: 1px solid rgba(255, 123, 123, 0.3); display: block; }
+  .msg.info { background: rgba(110, 194, 255, 0.15); color: #6ec2ff; border: 1px solid rgba(110, 194, 255, 0.3); display: block; }
+
+  .hidden { display: none !important; }
+
+  /* ========== KEY INFO / CONTACT ========== */
+  .keyinfo {
+    font-size: 13px;
+    color: #ffd76e;
+    margin-top: 14px;
+    text-align: center;
+    font-weight: 600;
+    text-shadow: 0 0 8px rgba(255, 215, 110, 0.4);
+  }
+  .contact-box {
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-top: 12px;
+  }
+  .contact-box .zalo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #6ec2ff;
+    letter-spacing: 2px;
+    margin: 10px 0;
+    text-shadow: 0 0 15px rgba(110, 194, 255, 0.5);
+  }
+  .contact-box .note { font-size: 13px; color: rgba(255,255,255,0.6); }
+  .qr-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 16px;
+    margin-top: 14px;
+    background: #fff;
+    padding: 6px;
+    object-fit: contain;
+    box-shadow: 0 0 20px rgba(255,255,255,0.15);
+  }
+  .price { font-size: 22px; font-weight: 700; color: #6ee787; text-align: center; margin: 10px 0; text-shadow: 0 0 12px rgba(110, 231, 135, 0.4); }
+
+  /* ========== DANH SÁCH ========== */
+  label { font-size: 13px; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; }
+  .linklist { list-style: none; padding: 0; margin: 0; }
+  .linklist li {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 14px;
+    word-break: break-all;
+  }
+  .linklist a { color: #6ec2ff; text-decoration: none; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    margin-left: 6px;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="viewLogin">
+  <div class="card">
+    <h2>NHẬP KEY</h2>
+    <input id="inpKey" type="text" placeholder="Dán key của bạn vào đây..." autocomplete="off">
+    <button onclick="doLogin()">Vào</button>
+    <div id="loginMsg" class="msg"></div>
+    <div class="keyinfo">Liên hệ Zalo 0342212593 để mua key</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="viewMain" class="hidden">
+  <div class="card">
+    <h2>KEY HIỆN TẠI</h2>
+    <div id="keyStatus" style="font-size:15px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="ghost" onclick="logout()">Đăng xuất</button>
+      <button class="ghost" id="btnTopup" onclick="openTopup()">Mua thêm lượt</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>VƯỢT LINK</h2>
+    <label>Chọn dịch vụ</label>
+    <select id="selService" onchange="updateCost()">
+      <option value="">-- Chọn 1 cái --</option>
+      <option value="sub2s">sub2s (1 lượt)</option>
+      <option value="link4m">link4m (2 lượt)</option>
+      <option value="ontop">ontop (1 lượt)</option>
+      <option value="layma">layma (1 lượt)</option>
+      <option value="gtrffic">gtrffic (1 lượt)</option>
+    </select>
+    <input id="inpUrl" type="text" placeholder="Dán link muốn vượt..." autocomplete="off">
+    <button id="btnGo" onclick="doBypass()">Vượt ngay</button>
+    <div id="bypassMsg" class="msg"></div>
+    <div id="resultBox" class="hidden">
+      <div style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:10px">Link đích:</div>
+      <a id="resultLink" href="#" target="_blank" style="color:#6ec2ff;word-break:break-all;font-size:14px"></a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>LỊCH SỬ</h2>
+    <ul id="historyList" class="linklist"></ul>
+    <div style="text-align:center;margin-top:10px">
+      <button class="ghost" onclick="clearHistory()">Xóa lịch sử</button>
+    </div>
+  </div>
+
+  <div id="adminCard" class="card hidden">
+    <h2>QUẢN LÝ (ADMIN VÔ HẠN)</h2>
+    <label>Tạo key lượt mới</label>
+    <div class="row">
+      <input id="newKeyName" placeholder="Tên key..." autocomplete="off">
+      <input id="newKeyQuota" type="number" placeholder="Số lượt" min="1">
+    </div>
+    <button onclick="createKey()">Tạo key</button>
+    <div id="adminMsg" class="msg"></div>
+
+    <label style="margin-top:14px">Tặng lượt cho key khác</label>
+    <div class="row">
+      <input id="giftTarget" placeholder="Key nhận..." autocomplete="off">
+      <input id="giftAmount" type="number" placeholder="Số lượt" min="1">
+    </div>
+    <button onclick="giftKey()">Tặng</button>
+    <div id="giftMsg" class="msg"></div>
+
+    <label style="margin-top:14px">Danh sách key hiện có</label>
+    <ul id="keyList" class="linklist"></ul>
+  </div>
+</div>
+
+<!-- TOPUP -->
+<div id="topupView" class="hidden">
+  <div class="card">
+    <h2>MUA THÊM LƯỢT</h2>
+    <div class="price">2.000đ / 1 lượt</div>
+    <div class="contact-box">
+      <div class="note">Quét mã QR hoặc liên hệ Zalo để mua lượt</div>
+      <img id="zaloQrImg" class="qr-img" src="zalo_qr.jpg" alt="QR Zalo 0342212593">
+      <div class="zalo" style="margin-top:16px;">0342212593</div>
+      <div class="note">Bấm vào số để mở Zalo</div>
+      <a href="https://zalo.me/0342212593" target="_blank" style="display:block;margin-top:12px;color:#6ec2ff;font-size:15px;text-decoration:none;">Mở Zalo ngay</a>
+    </div>
+    <button class="ghost" onclick="closeTopup()" style="margin-top:12px">Đóng</button>
+  </div>
+</div>
+
+<script>
+// ================= HASH KEY =================
+async function sha256(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+// Hash của: thanh_vh_081012 (vô hạn)
+const HASH_UNLIMITED = "__HASH_UNLIMITED__";
+// Hash của: thanh_10_2306 (10 lượt)
+const HASH_LIMITED_10 = "__HASH_LIMITED_10__";
+// Hash của: thanh_5_1213142233 (5 lượt)
+const HASH_LIMITED_5 = "__HASH_LIMITED_5__";
+
+const COST = { sub2s:1, link4m:2, ontop:1, layma:1, gtrffic:1 };
+
+// ================= DEVICE =================
+function getDeviceId() {
+  let d = localStorage.getItem("__did");
+  if (!d) { d = "dev_" + Math.random().toString(36).slice(2); localStorage.setItem("__did", d); }
+  return d;
+}
+
+// ================= DB =================
+function loadDB() { try { return JSON.parse(localStorage.getItem("__db") || "{}"); } catch { return {}; } }
+function saveDB(db) { localStorage.setItem("__db", JSON.stringify(db)); }
+function getRecByHash(hash) { return loadDB()[hash] || null; }
+function setRecByHash(hash, rec) { const db = loadDB(); db[hash] = rec; saveDB(db); }
+
+// ================= SESSION =================
+let SESSION = null;
+
+async function doLogin() {
+  const key = document.getElementById("inpKey").value.trim();
+  const msg = document.getElementById("loginMsg");
+  msg.className = "msg"; msg.style.display = "none";
+  if (!key) { show(msg, "Nhập key đi Freddy.", "err"); return; }
+
+  const h = await sha256(key);
+  let rec = getRecByHash(h);
+  if (!rec) {
+    if (h === HASH_UNLIMITED) rec = { type: "unlimited", quota: Infinity, boundDevice: null, used: 0, history: [] };
+    else if (h === HASH_LIMITED_10) rec = { type: "limited", quota: 10, boundDevice: null, used: 0, history: [] };
+    else if (h === HASH_LIMITED_5) rec = { type: "limited", quota: 5, boundDevice: null, used: 0, history: [] };
+    else { show(msg, "Key không tồn tại.", "err"); return; }
+    setRecByHash(h, rec);
+  }
+
+  const did = getDeviceId();
+  if (rec.boundDevice === null) { rec.boundDevice = did; setRecByHash(h, rec); }
+  else if (rec.boundDevice !== did) { show(msg, "Key này đã được dùng trên tài khoản khác.", "err"); return; }
+
+  if (rec.type === "limited" && rec.quota <= 0) { show(msg, "Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.", "err"); return; }
+
+  SESSION = { hash: h, ...rec };
+  localStorage.setItem("__sess", h);
+  showMain();
+}
+
+function logout() {
+  SESSION = null; localStorage.removeItem("__sess");
+  document.getElementById("viewMain").classList.add("hidden");
+  document.getElementById("viewLogin").classList.remove("hidden");
+  document.getElementById("inpKey").value = "";
+}
+
+function showMain() {
+  document.getElementById("viewLogin").classList.add("hidden");
+  document.getElementById("viewMain").classList.remove("hidden");
+  document.getElementById("topupView").classList.add("hidden");
+  refreshStatus(); renderHistory();
+  document.getElementById("adminCard").classList.toggle("hidden", SESSION.type !== "unlimited");
+  if (SESSION.type === "unlimited") renderKeyList();
+}
+
+function refreshStatus() {
+  const rec = getRecByHash(SESSION.hash);
+  SESSION = { hash: SESSION.hash, ...rec };
+  const el = document.getElementById("keyStatus");
+  if (rec.type === "unlimited") el.innerHTML = `<span style="color:#6ee787;text-shadow:0 0 10px rgba(110,231,135,0.5)">VÔ HẠN LƯỢT</span>`;
+  else el.innerHTML = `<span style="color:#ffd76e">Còn ${rec.quota} lượt</span>`;
+}
+
+// ================= BYPASS =================
+async function fetchViaProxy(url) {
+  const proxies = [
+    "https://api.allorigins.win/raw?url=",
+    "https://corsproxy.io/?",
+    "https://api.codetabs.com/v1/proxy/?quest="
+  ];
+  let lastErr;
+  for (const p of proxies) {
+    try { const r = await fetch(p + encodeURIComponent(url), { cache: "no-store" }); if (r.ok) return await r.text(); lastErr = new Error("proxy " + r.status); } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("All proxies failed");
+}
+
+function extractTarget(html, baseUrl) {
+  const candidates = []; let m;
+  const reLoc = /(?:window\.)?location(?:\.href)?\s*=\s*["']([^"']+)["']/gi;
+  while ((m = reLoc.exec(html))) candidates.push(m[1]);
+  const reMeta = /http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"'>]+)/gi;
+  while ((m = reMeta.exec(html))) candidates.push(m[1]);
+  const reHref = /(?:href|action)=["'](https?:\/\/[^"']+)["']/gi;
+  while ((m = reHref.exec(html))) { if (!/sub2s|link4m|ontop|layma|gtrffic/i.test(m[1])) candidates.push(m[1]); }
+  const reB64 = /["']([A-Za-z0-9+/=]{20,})["']/g;
+  while ((m = reB64.exec(html))) { try { const dec = atob(m[1]); if (/^https?:\/\//.test(dec)) candidates.push(dec); } catch {} }
+  const reData = /data-(?:url|link|target|href)=["']([^"']+)["']/gi;
+  while ((m = reData.exec(html))) candidates.push(m[1]);
+  const resolved = candidates.map(c => { try { return new URL(c, baseUrl).href; } catch { return null; } }).filter(Boolean);
+  const clean = resolved.filter(u => !/sub2s|link4m|ontop|layma|gtrffic/i.test(u));
+  return clean[0] || resolved[0] || null;
+}
+
+async function doBypass() {
+  const svc = document.getElementById("selService").value;
+  const url = document.getElementById("inpUrl").value.trim();
+  const msg = document.getElementById("bypassMsg");
+  const resBox = document.getElementById("resultBox");
+  msg.className = "msg"; msg.style.display = "none"; resBox.classList.add("hidden");
+
+  if (!svc) { show(msg, "Chọn dịch vụ trước.", "err"); return; }
+  if (!url) { show(msg, "Dán link vào.", "err"); return; }
+  if (!/^https?:\/\//.test(url)) { show(msg, "Link phải bắt đầu bằng http(s).", "err"); return; }
+
+  const cost = COST[svc];
+  const rec = getRecByHash(SESSION.hash);
+  if (rec.type === "limited" && rec.quota < cost) {
+    show(msg, `Cần ${cost} lượt, bạn còn ${rec.quota}. Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.`, "err"); return;
+  }
+
+  const btn = document.getElementById("btnGo");
+  btn.disabled = true; btn.textContent = "Đang xử lý...";
+  show(msg, "Đang fetch trang rút gọn...", "info");
+
+  try {
+    const html = await fetchViaProxy(url);
+    const target = extractTarget(html, url);
+    if (!target) { show(msg, "Không tìm được link đích.", "err"); btn.disabled = false; btn.textContent = "Vượt ngay"; return; }
+
+    rec.quota = rec.type === "unlimited" ? Infinity : rec.quota - cost;
+    rec.used = (rec.used || 0) + cost;
+    rec.history = rec.history || [];
+    rec.history.unshift({ url, target, svc, cost, at: Date.now() });
+    rec.history = rec.history.slice(0, 30);
+    setRecByHash(SESSION.hash, rec);
+
+    document.getElementById("resultLink").href = target;
+    document.getElementById("resultLink").textContent = target;
+    resBox.classList.remove("hidden");
+    show(msg, `Thành công. Đã trừ ${rec.type === "unlimited" ? "0 (vô hạn)" : cost} lượt.`, "ok");
+    refreshStatus(); renderHistory();
+  } catch (e) { show(msg, "Lỗi: " + e.message, "err"); }
+  finally { btn.disabled = false; btn.textContent = "Vượt ngay"; }
+}
+
+// ================= HISTORY =================
+function renderHistory() {
+  const rec = getRecByHash(SESSION.hash);
+  const ul = document.getElementById("historyList"); ul.innerHTML = "";
+  const hist = rec.history || [];
+  if (!hist.length) { ul.innerHTML = "<li style='color:rgba(255,255,255,0.4)'>Chưa có.</li>"; return; }
+  hist.forEach(h => {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="badge">${h.svc}</span> <a href="${h.target}" target="_blank">${h.target}</a><div style="color:rgba(255,255,255,0.4);font-size:11px;margin-top:4px">${new Date(h.at).toLocaleString("vi-VN")} · -${h.cost} lượt</div>`;
+    ul.appendChild(li);
+  });
+}
+function clearHistory() {
+  const rec = getRecByHash(SESSION.hash); rec.history = []; setRecByHash(SESSION.hash, rec); renderHistory();
+}
+
+// ================= TOPUP =================
+function openTopup() {
+  document.getElementById("topupView").classList.remove("hidden");
+  document.getElementById("viewMain").classList.add("hidden");
+}
+function closeTopup() {
+  document.getElementById("topupView").classList.add("hidden");
+  document.getElementById("viewMain").classList.remove("hidden");
+}
+
+// ================= ADMIN =================
+function createKey() {
+  const name = document.getElementById("newKeyName").value.trim();
+  const q = parseInt(document.getElementById("newKeyQuota").value, 10);
+  const msg = document.getElementById("adminMsg");
+  if (!name || !q || q < 1) { show(msg, "Nhập tên và số lượt.", "err"); return; }
+  sha256(name).then(h => {
+    const db = loadDB();
+    if (db[h]) { show(msg, "Key đã tồn tại.", "err"); return; }
+    db[h] = { type: "limited", quota: q, boundDevice: null, used: 0, history: [], rawHint: name };
+    saveDB(db); show(msg, `Đã tạo key "${name}" với ${q} lượt.`, "ok"); renderKeyList();
+  });
+}
+function giftKey() {
+  const target = document.getElementById("giftTarget").value.trim();
+  const amount = parseInt(document.getElementById("giftAmount").value, 10);
+  const msg = document.getElementById("giftMsg");
+  if (!target || !amount || amount < 1) { show(msg, "Nhập key nhận và số lượt.", "err"); return; }
+  sha256(target).then(h => {
+    const rec = getRecByHash(h);
+    if (!rec) { show(msg, "Key nhận không tồn tại.", "err"); return; }
+    rec.quota = (rec.quota || 0) + amount;
+    setRecByHash(h, rec); show(msg, `Đã tặng ${amount} lượt.`, "ok"); renderKeyList();
+  });
+}
+function renderKeyList() {
+  const db = loadDB(); const ul = document.getElementById("keyList"); ul.innerHTML = "";
+  Object.keys(db).forEach(k => {
+    if (k === "__pending") return;
+    const rec = db[k];
+    const li = document.createElement("li");
+    const label = rec.rawHint ? rec.rawHint : ("hash:" + k.slice(0, 10) + "…");
+    li.innerHTML = `<b>${label}</b> <span class="badge">${rec.type}</span><div style="color:rgba(255,255,255,0.5);font-size:12px">Còn: ${rec.type === "unlimited" ? "∞" : rec.quota} · Đã dùng: ${rec.used || 0}</div>`;
+    ul.appendChild(li);
+  });
+}
+
+// ================= HELPERS =================
+function show(el, text, cls) { el.textContent = text; el.className = "msg " + cls; el.style.display = "block"; }
+function updateCost() {
+  const svc = document.getElementById("selService").value;
+  document.getElementById("btnGo").textContent = svc ? `Vượt (${COST[svc]} lượt)` : "Vượt ngay";
+}
+(async function boot() {
+  const saved = localStorage.getItem("__sess");
+  if (saved) { const rec = getRecByHash(saved); if (rec && rec.boundDevice === getDeviceId()) { SESSION = { hash: saved, ...rec }; showMain(); } }
+})();
+</script>
+</body>
+  </html>

@@ -271,11 +271,11 @@ async function sha256(str) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 // Hash của: thanh_vh_081012 (vô hạn)
-const HASH_UNLIMITED = "__HASH_UNLIMITED__";
+const HASH_UNLIMITED = "0176fae6aa50b043bc08c233a0aa3857dd8ec5baefe32d1ce4f6c976dbf8cdfc";
 // Hash của: thanh_10_2306 (10 lượt)
-const HASH_LIMITED_10 = "__HASH_LIMITED_10__";
+const HASH_LIMITED_10 = "5ce4df20650f41a42811a8dfc27b284bfb26e9fc1c944b267f5526920dd5cde8";
 // Hash của: thanh_5_1213142233 (5 lượt)
-const HASH_LIMITED_5 = "__HASH_LIMITED_5__";
+const HASH_LIMITED_5 = "ce35f1c402d9c88f9052aa4089eab57a7ad8be3a28039407e20a1cc5e3bb9596";
 
 const COST = { sub2s:1, link4m:2, ontop:1, layma:1, gtrffic:1 };
 

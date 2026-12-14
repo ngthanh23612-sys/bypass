@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Link Bypass Tool - Thanh VH</title>
 <style>
-  /* ========== NỀN GRADIENT CHUYỂN ĐỘNG ========== */
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; margin: 0; }
   body {
@@ -14,163 +13,56 @@
     background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
-    padding: 16px;
-    min-height: 100vh;
-    overflow-x: hidden;
+    padding: 16px; min-height: 100vh; overflow-x: hidden;
   }
   @keyframes gradientBG {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
-
-  /* ========== THẺ KÍNH MỜ (GLASS) ========== */
   .card {
     background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 20px;
-    padding: 20px;
-    margin-bottom: 16px;
+    border-radius: 20px; padding: 20px; margin-bottom: 16px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .card:active { transform: scale(0.995); }
-
-  /* ========== TIÊU ĐỀ ========== */
-  h2 {
-    margin: 0 0 14px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #e0e0ff;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    text-shadow: 0 0 10px rgba(255,255,255,0.2);
-  }
-
-  /* ========== INPUT & SELECT ========== */
+  h2 { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #e0e0ff; letter-spacing: 1px; text-transform: uppercase; }
   input, select {
-    width: 100%;
-    padding: 14px 16px;
-    margin-bottom: 12px;
-    background: rgba(0, 0, 0, 0.3);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 12px;
-    font-size: 15px;
-    font-family: inherit;
-    outline: none;
-    transition: all 0.3s ease;
+    width: 100%; padding: 14px 16px; margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.3); color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px;
+    font-size: 15px; font-family: inherit; outline: none;
   }
-  input:focus, select:focus {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: rgba(0, 0, 0, 0.45);
-    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-  }
+  input:focus, select:focus { border-color: rgba(255,255,255,0.6); background: rgba(0,0,0,0.45); }
   input::placeholder { color: rgba(255, 255, 255, 0.4); }
-
-  /* ========== NÚT BẤM ========== */
   button {
-    width: 100%;
-    padding: 14px;
-    margin-bottom: 10px;
+    width: 100%; padding: 14px; margin-bottom: 10px;
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 12px;
-    color: #fff;
-    font-weight: 600;
-    font-size: 15px;
-    font-family: inherit;
-    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+    color: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-    transition: all 0.25s ease;
   }
-  button:active { transform: scale(0.97); box-shadow: 0 2px 8px rgba(102, 126, 234, 0.6); }
-  button.ghost {
-    background: rgba(255, 255, 255, 0.08);
-    box-shadow: none;
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-  button.ghost:active { background: rgba(255, 255, 255, 0.15); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  /* ========== LAYOUT ========== */
-  .row { display: flex; gap: 10px; }
-  .row > * { flex: 1; }
-
-  /* ========== THÔNG BÁO ========== */
-  .msg {
-    font-size: 14px;
-    padding: 12px;
-    border-radius: 12px;
-    margin-top: 10px;
-    display: none;
-    backdrop-filter: blur(5px);
-  }
-  .msg.ok { background: rgba(110, 231, 135, 0.15); color: #6ee787; border: 1px solid rgba(110, 231, 135, 0.3); display: block; }
-  .msg.err { background: rgba(255, 123, 123, 0.15); color: #ff7b7b; border: 1px solid rgba(255, 123, 123, 0.3); display: block; }
-  .msg.info { background: rgba(110, 194, 255, 0.15); color: #6ec2ff; border: 1px solid rgba(110, 194, 255, 0.3); display: block; }
-
+  button:active { transform: scale(0.97); }
+  button.ghost { background: rgba(255,255,255,0.08); box-shadow: none; }
+  button:disabled { opacity: 0.5; }
+  .row { display: flex; gap: 10px; } .row > * { flex: 1; }
+  .msg { font-size: 14px; padding: 12px; border-radius: 12px; margin-top: 10px; display: none; }
+  .msg.ok { background: rgba(110,231,135,0.15); color: #6ee787; border: 1px solid rgba(110,231,135,0.3); display: block; }
+  .msg.err { background: rgba(255,123,123,0.15); color: #ff7b7b; border: 1px solid rgba(255,123,123,0.3); display: block; }
+  .msg.info { background: rgba(110,194,255,0.15); color: #6ec2ff; border: 1px solid rgba(110,194,255,0.3); display: block; }
   .hidden { display: none !important; }
-
-  /* ========== KEY INFO / CONTACT ========== */
-  .keyinfo {
-    font-size: 13px;
-    color: #ffd76e;
-    margin-top: 14px;
-    text-align: center;
-    font-weight: 600;
-    text-shadow: 0 0 8px rgba(255, 215, 110, 0.4);
-  }
-  .contact-box {
-    background: rgba(0, 0, 0, 0.25);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px;
-    padding: 20px;
-    text-align: center;
-    margin-top: 12px;
-  }
-  .contact-box .zalo {
-    font-size: 24px;
-    font-weight: 700;
-    color: #6ec2ff;
-    letter-spacing: 2px;
-    margin: 10px 0;
-    text-shadow: 0 0 15px rgba(110, 194, 255, 0.5);
-  }
+  .keyinfo { font-size: 13px; color: #ffd76e; margin-top: 14px; text-align: center; font-weight: 600; }
+  .contact-box { background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; text-align: center; margin-top: 12px; }
+  .contact-box .zalo { font-size: 24px; font-weight: 700; color: #6ec2ff; letter-spacing: 2px; margin: 10px 0; }
   .contact-box .note { font-size: 13px; color: rgba(255,255,255,0.6); }
-  .qr-img {
-    width: 200px;
-    height: 200px;
-    border-radius: 16px;
-    margin-top: 14px;
-    background: #fff;
-    padding: 6px;
-    object-fit: contain;
-    box-shadow: 0 0 20px rgba(255,255,255,0.15);
-  }
-  .price { font-size: 22px; font-weight: 700; color: #6ee787; text-align: center; margin: 10px 0; text-shadow: 0 0 12px rgba(110, 231, 135, 0.4); }
-
-  /* ========== DANH SÁCH ========== */
+  .qr-img { width: 200px; height: 200px; border-radius: 16px; margin-top: 14px; background: #fff; padding: 6px; object-fit: contain; }
+  .price { font-size: 22px; font-weight: 700; color: #6ee787; text-align: center; margin: 10px 0; }
   label { font-size: 13px; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; }
   .linklist { list-style: none; padding: 0; margin: 0; }
-  .linklist li {
-    padding: 12px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    font-size: 14px;
-    word-break: break-all;
-  }
+  .linklist li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 14px; word-break: break-all; }
   .linklist a { color: #6ec2ff; text-decoration: none; }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 20px;
-    background: rgba(255,255,255,0.1);
-    color: rgba(255,255,255,0.8);
-    margin-left: 6px;
-  }
+  .badge { display: inline-block; font-size: 11px; padding: 3px 10px; border-radius: 20px; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); margin-left: 6px; }
 </style>
 </head>
 <body>
@@ -193,7 +85,7 @@
     <div id="keyStatus" style="font-size:15px"></div>
     <div class="row" style="margin-top:12px">
       <button class="ghost" onclick="logout()">Đăng xuất</button>
-      <button class="ghost" id="btnTopup" onclick="openTopup()">Mua thêm lượt</button>
+      <button class="ghost" onclick="openTopup()">Mua thêm lượt</button>
     </div>
   </div>
 
@@ -243,7 +135,7 @@
     <button onclick="giftKey()">Tặng</button>
     <div id="giftMsg" class="msg"></div>
 
-    <label style="margin-top:14px">Danh sách key hiện có</label>
+    <label style="margin-top:14px">Danh sách key hiện có (dùng chung)</label>
     <ul id="keyList" class="linklist"></ul>
   </div>
 </div>
@@ -255,9 +147,8 @@
     <div class="price">2.000đ / 1 lượt</div>
     <div class="contact-box">
       <div class="note">Quét mã QR hoặc liên hệ Zalo để mua lượt</div>
-      <img id="zaloQrImg" class="qr-img" src="zalo_qr.jpg" alt="QR Zalo 0342212593">
+      <img id="zaloQrImg" class="qr-img" src="zalo_qr.jpg" alt="QR Zalo">
       <div class="zalo" style="margin-top:16px;">0342212593</div>
-      <div class="note">Bấm vào số để mở Zalo</div>
       <a href="https://zalo.me/0342212593" target="_blank" style="display:block;margin-top:12px;color:#6ec2ff;font-size:15px;text-decoration:none;">Mở Zalo ngay</a>
     </div>
     <button class="ghost" onclick="closeTopup()" style="margin-top:12px">Đóng</button>
@@ -265,34 +156,74 @@
 </div>
 
 <script>
-// ================= HASH KEY =================
+// ============ CẤU HÌNH TELEGRAM ============
+const TG_TOKEN = "9072621681:AAFC1btrTHOGLjXW7Pnb3xmdUMoi_f0x9VY";
+const TG_CHAT_ID = "0342212593";
+const TG_API = `https://api.telegram.org/bot${TG_TOKEN}`;
+
+// ============ HASH KEY ============
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
-// Hash của: thanh_vh_081012 (vô hạn)
-const HASH_UNLIMITED = "0176fae6aa50b043bc08c233a0aa3857dd8ec5baefe32d1ce4f6c976dbf8cdfc";
-// Hash của: thanh_10_2306 (10 lượt)
-const HASH_LIMITED_10 = "5ce4df20650f41a42811a8dfc27b284bfb26e9fc1c944b267f5526920dd5cde8";
-// Hash của: thanh_5_1213142233 (5 lượt)
-const HASH_LIMITED_5 = "ce35f1c402d9c88f9052aa4089eab57a7ad8be3a28039407e20a1cc5e3bb9596";
-
+// Hash cố định cho 3 key gốc (Freddy thay bằng hash SHA-256 thật của mình)
+const HASH_UNLIMITED = "__HASH_UNLIMITED__";
+const HASH_LIMITED_10 = "__HASH_LIMITED_10__";
+const HASH_LIMITED_5 = "__HASH_LIMITED_5__";
 const COST = { sub2s:1, link4m:2, ontop:1, layma:1, gtrffic:1 };
 
-// ================= DEVICE =================
+// ============ DEVICE ============
 function getDeviceId() {
   let d = localStorage.getItem("__did");
   if (!d) { d = "dev_" + Math.random().toString(36).slice(2); localStorage.setItem("__did", d); }
   return d;
 }
 
-// ================= DB =================
-function loadDB() { try { return JSON.parse(localStorage.getItem("__db") || "{}"); } catch { return {}; } }
-function saveDB(db) { localStorage.setItem("__db", JSON.stringify(db)); }
-function getRecByHash(hash) { return loadDB()[hash] || null; }
-function setRecByHash(hash, rec) { const db = loadDB(); db[hash] = rec; saveDB(db); }
+// ============ TELEGRAM DB (lưu 1 file JSON qua ghim message) ============
+async function tgLoad() {
+  const r = await fetch(`${TG_API}/getUpdates?limit=100`);
+  const j = await r.json();
+  if (!j.ok) throw new Error("TG getUpdates fail");
+  // Tìm message có chứa JSON bắt đầu bằng __DB__
+  const ups = j.result || [];
+  for (let i = ups.length - 1; i >= 0; i--) {
+    const m = ups[i].message || ups[i].channel_post;
+    if (m && m.text && m.text.startsWith("__DB__")) {
+      try { return JSON.parse(m.text.slice(6)); } catch {}
+    }
+  }
+  return {};
+}
 
-// ================= SESSION =================
+async function tgSave(data) {
+  const text = "__DB__" + JSON.stringify(data);
+  const r = await fetch(`${TG_API}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: TG_CHAT_ID, text })
+  });
+  const j = await r.json();
+  if (!j.ok) throw new Error("TG save fail: " + (j.description || ""));
+  return j;
+}
+
+// Khởi tạo key gốc nếu chưa có
+async function ensureInit() {
+  let db = await tgLoad();
+  if (!db.__init) {
+    if (HASH_UNLIMITED !== "__HASH_UNLIMITED__" && !db[HASH_UNLIMITED])
+      db[HASH_UNLIMITED] = { type: "unlimited", quota: "inf", boundDevice: null, used: 0, history: [] };
+    if (HASH_LIMITED_10 !== "__HASH_LIMITED_10__" && !db[HASH_LIMITED_10])
+      db[HASH_LIMITED_10] = { type: "limited", quota: 10, boundDevice: null, used: 0, history: [] };
+    if (HASH_LIMITED_5 !== "__HASH_LIMITED_5__" && !db[HASH_LIMITED_5])
+      db[HASH_LIMITED_5] = { type: "limited", quota: 5, boundDevice: null, used: 0, history: [] };
+    db.__init = true;
+    await tgSave(db);
+  }
+  return db;
+}
+
+// ============ SESSION ============
 let SESSION = null;
 
 async function doLogin() {
@@ -301,25 +232,28 @@ async function doLogin() {
   msg.className = "msg"; msg.style.display = "none";
   if (!key) { show(msg, "Nhập key đi Freddy.", "err"); return; }
 
-  const h = await sha256(key);
-  let rec = getRecByHash(h);
-  if (!rec) {
-    if (h === HASH_UNLIMITED) rec = { type: "unlimited", quota: Infinity, boundDevice: null, used: 0, history: [] };
-    else if (h === HASH_LIMITED_10) rec = { type: "limited", quota: 10, boundDevice: null, used: 0, history: [] };
-    else if (h === HASH_LIMITED_5) rec = { type: "limited", quota: 5, boundDevice: null, used: 0, history: [] };
-    else { show(msg, "Key không tồn tại.", "err"); return; }
-    setRecByHash(h, rec);
-  }
+  show(msg, "Đang kiểm tra key...", "info");
+  try {
+    const h = await sha256(key);
+    let db = await ensureInit();
+    let rec = db[h];
+    if (!rec) {
+      if (h === HASH_UNLIMITED) { rec = { type:"unlimited", quota:"inf", boundDevice:null, used:0, history:[] }; db[h]=rec; await tgSave(db); }
+      else if (h === HASH_LIMITED_10) { rec = { type:"limited", quota:10, boundDevice:null, used:0, history:[] }; db[h]=rec; await tgSave(db); }
+      else if (h === HASH_LIMITED_5) { rec = { type:"limited", quota:5, boundDevice:null, used:0, history:[] }; db[h]=rec; await tgSave(db); }
+      else { show(msg, "Key không tồn tại.", "err"); return; }
+    }
 
-  const did = getDeviceId();
-  if (rec.boundDevice === null) { rec.boundDevice = did; setRecByHash(h, rec); }
-  else if (rec.boundDevice !== did) { show(msg, "Key này đã được dùng trên tài khoản khác.", "err"); return; }
+    const did = getDeviceId();
+    if (rec.boundDevice === null) { rec.boundDevice = did; db[h]=rec; await tgSave(db); }
+    else if (rec.boundDevice !== did) { show(msg, "Key này đã được dùng trên tài khoản khác.", "err"); return; }
 
-  if (rec.type === "limited" && rec.quota <= 0) { show(msg, "Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.", "err"); return; }
+    if (rec.type === "limited" && rec.quota <= 0) { show(msg, "Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.", "err"); return; }
 
-  SESSION = { hash: h, ...rec };
-  localStorage.setItem("__sess", h);
-  showMain();
+    SESSION = { hash: h, rec };
+    localStorage.setItem("__sess", h);
+    showMain();
+  } catch(e) { show(msg, "Lỗi DB: " + e.message, "err"); }
 }
 
 function logout() {
@@ -329,52 +263,56 @@ function logout() {
   document.getElementById("inpKey").value = "";
 }
 
-function showMain() {
+async function showMain() {
   document.getElementById("viewLogin").classList.add("hidden");
   document.getElementById("viewMain").classList.remove("hidden");
   document.getElementById("topupView").classList.add("hidden");
-  refreshStatus(); renderHistory();
-  document.getElementById("adminCard").classList.toggle("hidden", SESSION.type !== "unlimited");
-  if (SESSION.type === "unlimited") renderKeyList();
+  await refreshStatus(); await renderHistory();
+  document.getElementById("adminCard").classList.toggle("hidden", SESSION.rec.type !== "unlimited");
+  if (SESSION.rec.type === "unlimited") await renderKeyList();
 }
 
-function refreshStatus() {
-  const rec = getRecByHash(SESSION.hash);
-  SESSION = { hash: SESSION.hash, ...rec };
+async function refreshStatus() {
+  const db = await tgLoad();
+  const rec = db[SESSION.hash];
+  SESSION.rec = rec;
   const el = document.getElementById("keyStatus");
   if (rec.type === "unlimited") el.innerHTML = `<span style="color:#6ee787;text-shadow:0 0 10px rgba(110,231,135,0.5)">VÔ HẠN LƯỢT</span>`;
   else el.innerHTML = `<span style="color:#ffd76e">Còn ${rec.quota} lượt</span>`;
 }
 
-// ================= BYPASS =================
+// ============ BYPASS ============
 async function fetchViaProxy(url) {
-  const proxies = [
-    "https://api.allorigins.win/raw?url=",
-    "https://corsproxy.io/?",
-    "https://api.codetabs.com/v1/proxy/?quest="
+  const eps = [
+    "https://r.jina.ai/" + url,
+    "https://api.allorigins.win/raw?url=" + encodeURIComponent(url)
   ];
   let lastErr;
-  for (const p of proxies) {
-    try { const r = await fetch(p + encodeURIComponent(url), { cache: "no-store" }); if (r.ok) return await r.text(); lastErr = new Error("proxy " + r.status); } catch (e) { lastErr = e; }
+  for (const ep of eps) {
+    try {
+      const r = await fetch(ep, { cache: "no-store" });
+      if (r.ok) { const t = await r.text(); if (t && t.length > 50) return t; }
+      lastErr = new Error("status " + r.status);
+    } catch (e) { lastErr = e; }
   }
   throw lastErr || new Error("All proxies failed");
 }
 
+function isJunkUrl(u) {
+  return /jsdelivr|googleapis|gstatic|cloudflare|unpkg|sweetalert|jquery|bootstrap|fontawesome|cdnjs|akamai|adservice|doubleclick|googletagmanager|google-analytics|facebook|zalo\.me|\.(js|css|png|jpg|jpeg|gif|svg|woff2?|ttf|ico)(\?|$)/i.test(u);
+}
+
 function extractTarget(html, baseUrl) {
-  const candidates = []; let m;
-  const reLoc = /(?:window\.)?location(?:\.href)?\s*=\s*["']([^"']+)["']/gi;
-  while ((m = reLoc.exec(html))) candidates.push(m[1]);
-  const reMeta = /http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"'>]+)/gi;
-  while ((m = reMeta.exec(html))) candidates.push(m[1]);
-  const reHref = /(?:href|action)=["'](https?:\/\/[^"']+)["']/gi;
-  while ((m = reHref.exec(html))) { if (!/sub2s|link4m|ontop|layma|gtrffic/i.test(m[1])) candidates.push(m[1]); }
-  const reB64 = /["']([A-Za-z0-9+/=]{20,})["']/g;
-  while ((m = reB64.exec(html))) { try { const dec = atob(m[1]); if (/^https?:\/\//.test(dec)) candidates.push(dec); } catch {} }
-  const reData = /data-(?:url|link|target|href)=["']([^"']+)["']/gi;
-  while ((m = reData.exec(html))) candidates.push(m[1]);
-  const resolved = candidates.map(c => { try { return new URL(c, baseUrl).href; } catch { return null; } }).filter(Boolean);
-  const clean = resolved.filter(u => !/sub2s|link4m|ontop|layma|gtrffic/i.test(u));
-  return clean[0] || resolved[0] || null;
+  const c = []; let m;
+  const reLoc = /(?:window\.)?location(?:\.href)?\s*=\s*["']([^"']+)["']/gi; while ((m = reLoc.exec(html))) c.push(m[1]);
+  const reMeta = /http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"'>]+)/gi; while ((m = reMeta.exec(html))) c.push(m[1]);
+  const reData = /data-(?:url|link|target|href|original)=["']([^"']+)["']/gi; while ((m = reData.exec(html))) c.push(m[1]);
+  const reB64 = /["']([A-Za-z0-9+/=]{20,})["']/g; while ((m = reB64.exec(html))) { try { const d=atob(m[1]); if (/^https?:\/\//.test(d)) c.push(d); } catch {} }
+  const reHref = /(?:href|action)=["'](https?:\/\/[^"']+)["']/gi; while ((m = reHref.exec(html))) c.push(m[1]);
+  const reUrl = /["'](https?:\/\/[^"'\s<>]+)["']/gi; while ((m = reUrl.exec(html))) c.push(m[1]);
+  const res = c.map(x => { try { return new URL(x, baseUrl).href; } catch { return null; } }).filter(Boolean).filter(u => !isJunkUrl(u));
+  const clean = res.filter(u => !/sub2s|link4m|ontop|layma|gtrffic/i.test(u));
+  return clean[0] || res[0] || null;
 }
 
 async function doBypass() {
@@ -383,45 +321,47 @@ async function doBypass() {
   const msg = document.getElementById("bypassMsg");
   const resBox = document.getElementById("resultBox");
   msg.className = "msg"; msg.style.display = "none"; resBox.classList.add("hidden");
-
   if (!svc) { show(msg, "Chọn dịch vụ trước.", "err"); return; }
   if (!url) { show(msg, "Dán link vào.", "err"); return; }
   if (!/^https?:\/\//.test(url)) { show(msg, "Link phải bắt đầu bằng http(s).", "err"); return; }
 
   const cost = COST[svc];
-  const rec = getRecByHash(SESSION.hash);
-  if (rec.type === "limited" && rec.quota < cost) {
-    show(msg, `Cần ${cost} lượt, bạn còn ${rec.quota}. Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.`, "err"); return;
-  }
-
   const btn = document.getElementById("btnGo");
   btn.disabled = true; btn.textContent = "Đang xử lý...";
   show(msg, "Đang fetch trang rút gọn...", "info");
 
   try {
+    const db = await tgLoad();
+    const rec = db[SESSION.hash];
+    if (rec.type === "limited" && rec.quota < cost) {
+      show(msg, `Cần ${cost} lượt, bạn còn ${rec.quota}. Đã hết lượt, cần nạp thêm. Liên hệ Zalo 0342212593.`, "err");
+      btn.disabled = false; btn.textContent = "Vượt ngay"; return;
+    }
     const html = await fetchViaProxy(url);
     const target = extractTarget(html, url);
     if (!target) { show(msg, "Không tìm được link đích.", "err"); btn.disabled = false; btn.textContent = "Vượt ngay"; return; }
 
-    rec.quota = rec.type === "unlimited" ? Infinity : rec.quota - cost;
+    if (rec.type !== "unlimited") rec.quota -= cost;
     rec.used = (rec.used || 0) + cost;
     rec.history = rec.history || [];
     rec.history.unshift({ url, target, svc, cost, at: Date.now() });
     rec.history = rec.history.slice(0, 30);
-    setRecByHash(SESSION.hash, rec);
+    db[SESSION.hash] = rec;
+    await tgSave(db);
 
     document.getElementById("resultLink").href = target;
     document.getElementById("resultLink").textContent = target;
     resBox.classList.remove("hidden");
     show(msg, `Thành công. Đã trừ ${rec.type === "unlimited" ? "0 (vô hạn)" : cost} lượt.`, "ok");
-    refreshStatus(); renderHistory();
+    await refreshStatus(); await renderHistory();
   } catch (e) { show(msg, "Lỗi: " + e.message, "err"); }
   finally { btn.disabled = false; btn.textContent = "Vượt ngay"; }
 }
 
-// ================= HISTORY =================
-function renderHistory() {
-  const rec = getRecByHash(SESSION.hash);
+// ============ HISTORY ============
+async function renderHistory() {
+  const db = await tgLoad();
+  const rec = db[SESSION.hash];
   const ul = document.getElementById("historyList"); ul.innerHTML = "";
   const hist = rec.history || [];
   if (!hist.length) { ul.innerHTML = "<li style='color:rgba(255,255,255,0.4)'>Chưa có.</li>"; return; }
@@ -431,49 +371,55 @@ function renderHistory() {
     ul.appendChild(li);
   });
 }
-function clearHistory() {
-  const rec = getRecByHash(SESSION.hash); rec.history = []; setRecByHash(SESSION.hash, rec); renderHistory();
+async function clearHistory() {
+  const db = await tgLoad();
+  db[SESSION.hash].history = [];
+  await tgSave(db);
+  renderHistory();
 }
 
-// ================= TOPUP =================
-function openTopup() {
-  document.getElementById("topupView").classList.remove("hidden");
-  document.getElementById("viewMain").classList.add("hidden");
-}
-function closeTopup() {
-  document.getElementById("topupView").classList.add("hidden");
-  document.getElementById("viewMain").classList.remove("hidden");
-}
+// ============ TOPUP ============
+function openTopup() { document.getElementById("topupView").classList.remove("hidden"); document.getElementById("viewMain").classList.add("hidden"); }
+function closeTopup() { document.getElementById("topupView").classList.add("hidden"); document.getElementById("viewMain").classList.remove("hidden"); }
 
-// ================= ADMIN =================
-function createKey() {
+// ============ ADMIN ============
+async function createKey() {
   const name = document.getElementById("newKeyName").value.trim();
   const q = parseInt(document.getElementById("newKeyQuota").value, 10);
   const msg = document.getElementById("adminMsg");
   if (!name || !q || q < 1) { show(msg, "Nhập tên và số lượt.", "err"); return; }
-  sha256(name).then(h => {
-    const db = loadDB();
+  try {
+    const h = await sha256(name);
+    const db = await tgLoad();
     if (db[h]) { show(msg, "Key đã tồn tại.", "err"); return; }
     db[h] = { type: "limited", quota: q, boundDevice: null, used: 0, history: [], rawHint: name };
-    saveDB(db); show(msg, `Đã tạo key "${name}" với ${q} lượt.`, "ok"); renderKeyList();
-  });
+    await tgSave(db);
+    show(msg, `Đã tạo key "${name}" với ${q} lượt. Người khác dùng được ngay.`, "ok");
+    await renderKeyList();
+  } catch(e) { show(msg, "Lỗi: " + e.message, "err"); }
 }
-function giftKey() {
+
+async function giftKey() {
   const target = document.getElementById("giftTarget").value.trim();
   const amount = parseInt(document.getElementById("giftAmount").value, 10);
   const msg = document.getElementById("giftMsg");
   if (!target || !amount || amount < 1) { show(msg, "Nhập key nhận và số lượt.", "err"); return; }
-  sha256(target).then(h => {
-    const rec = getRecByHash(h);
-    if (!rec) { show(msg, "Key nhận không tồn tại.", "err"); return; }
-    rec.quota = (rec.quota || 0) + amount;
-    setRecByHash(h, rec); show(msg, `Đã tặng ${amount} lượt.`, "ok"); renderKeyList();
-  });
+  try {
+    const h = await sha256(target);
+    const db = await tgLoad();
+    if (!db[h]) { show(msg, "Key nhận không tồn tại.", "err"); return; }
+    db[h].quota = (db[h].quota || 0) + amount;
+    await tgSave(db);
+    show(msg, `Đã tặng ${amount} lượt.`, "ok");
+    await renderKeyList();
+  } catch(e) { show(msg, "Lỗi: " + e.message, "err"); }
 }
-function renderKeyList() {
-  const db = loadDB(); const ul = document.getElementById("keyList"); ul.innerHTML = "";
+
+async function renderKeyList() {
+  const db = await tgLoad();
+  const ul = document.getElementById("keyList"); ul.innerHTML = "";
   Object.keys(db).forEach(k => {
-    if (k === "__pending") return;
+    if (k === "__init" || k === "__pending") return;
     const rec = db[k];
     const li = document.createElement("li");
     const label = rec.rawHint ? rec.rawHint : ("hash:" + k.slice(0, 10) + "…");
@@ -482,16 +428,16 @@ function renderKeyList() {
   });
 }
 
-// ================= HELPERS =================
+// ============ HELPERS ============
 function show(el, text, cls) { el.textContent = text; el.className = "msg " + cls; el.style.display = "block"; }
 function updateCost() {
   const svc = document.getElementById("selService").value;
   document.getElementById("btnGo").textContent = svc ? `Vượt (${COST[svc]} lượt)` : "Vượt ngay";
 }
+
 (async function boot() {
   const saved = localStorage.getItem("__sess");
-  if (saved) { const rec = getRecByHash(saved); if (rec && rec.boundDevice === getDeviceId()) { SESSION = { hash: saved, ...rec }; showMain(); } }
-})();
-</script>
-</body>
-  </html>
+  if (saved) {
+    try {
+      const db = await ensureInit();
+      if (db[saved] && db[sav

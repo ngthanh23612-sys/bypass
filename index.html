@@ -167,9 +167,9 @@ async function sha256(str) {
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 // Hash cố định cho 3 key gốc (Freddy thay bằng hash SHA-256 thật của mình)
-const HASH_UNLIMITED = "__HASH_UNLIMITED__";
-const HASH_LIMITED_10 = "__HASH_LIMITED_10__";
-const HASH_LIMITED_5 = "__HASH_LIMITED_5__";
+const HASH_UNLIMITED = "0176fae6aa50b043bc08c233a0aa3857dd8ec5baefe32d1ce4f6c976dbf8cdfc";
+const HASH_LIMITED_10 = "5ce4df20650f41a42811a8dfc27b284bfb26e9fc1c944b267f5526920dd5cde8";
+const HASH_LIMITED_5 = "a58ba137e4787aa74bf6114ff2f8fc42d6966cf8bc4da1b75016c05a30973497";
 const COST = { sub2s:1, link4m:2, ontop:1, layma:1, gtrffic:1 };
 
 // ============ DEVICE ============
